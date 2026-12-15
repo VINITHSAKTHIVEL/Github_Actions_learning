@@ -31,3 +31,18 @@ jobs:
 
       - name: Build React Application
         run: npm run build
+      
+
+      - name: Verify GitHub Secret
+
+        env:
+
+          DEMO_SECRET: ${{ secrets.CI_DEMO_SECRET }}
+          
+        run: |
+          if [ -n "$DEMO_SECRET" ]; then
+            echo "GitHub Secret is available!"
+          else
+            echo "GitHub Secret is missing!"
+            exit 1
+          fi
